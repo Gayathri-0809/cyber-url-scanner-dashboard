@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber URL Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Cyber URL Scanner Dashboard</h1>
+    <p class="subtitle">Analyze suspicious links before you click.</p>
+
+    <form method="POST">
+        <input type="text" name="url" placeholder="Enter URL here..." required>
+        <button type="submit">Scan URL</button>
+    </form>
+
+    {% if result %}
+    <div class="result-card">
+        <h2>Scan Result</h2>
+
+        <p><strong>URL:</strong> {{ result.url }}</p>
+        <p><strong>Domain:</strong> {{ result.domain }}</p>
+        <div class="risk-banner
+    {% if result.risk == 'High Risk' %}
+        high
+    {% elif result.risk == 'Medium Risk' %}
+        medium
+    {% else %}
+        low
+    {% endif %}
+">
+    {{ result.risk }}
+</div>
+        <p><strong>Risk Score:</strong> {{ result.score }}/100</p>
+        <div class="meter">
+    <div class="meter-fill" style="width: {{ result.score }}%;">
+        {{ result.score }}%
+    </div>
+</div>
+        <h3>Warnings</h3>
+        <ul>
+            {% for warning in result.warnings %}
+            <li>{{ warning }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+<footer>
+    <p>Cyber URL Scanner • Built with Flask & Cybersecurity Logic</p>
+</footer>
+</body>
+</html>
